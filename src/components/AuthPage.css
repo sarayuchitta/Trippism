@@ -1,0 +1,490 @@
+/* ==========================================================================
+   TRIPPISM – OPENING LOGIN / SIGN-UP PAGE
+   Pixel-matched to the supplied reference (1600 x 900 artboard).
+
+   Every size below is written in "reference pixels" and converted with the
+   single scale variable --u, so on desktop the page is a scaled copy of the
+   reference. On phones / tablets / narrow windows it switches to a stacked
+   layout (hero image on top, real form card underneath).
+   ========================================================================== */
+
+.tp-auth,
+.tp-auth *,
+.tp-auth *::before,
+.tp-auth *::after {
+  box-sizing: border-box;
+}
+
+.tp-auth {
+  /* stacked (phone / tablet) scale */
+  --u: clamp(0.58px, calc(100vw / 520), 0.78px);
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #0b1f4a;
+  background: #c9effb;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:where(.tp-auth) :is(h1, p, form, button, input, label) {
+  margin: 0;
+  font-family: inherit;
+}
+
+.tp-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   BACKGROUND / HERO (contains the pin logo, wordmark & tagline artwork)
+   -------------------------------------------------------------------------- */
+.tp-top {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #c9effb 0%, #c9effb 42%, #2ad3ee 100%);
+}
+
+.tp-hero {
+  width: min(100%, 560px);
+  aspect-ratio: 985 / 900;
+  background: url('../assets/auth/auth-hero.jpg') center / 100% 100% no-repeat;
+  /* soft bottom edge so the artwork melts into the water colour under the card */
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
+}
+
+@media (min-width: 600px) {
+  .tp-hero {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
+    mask-image:
+      linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+.tp-bottom {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 12px calc(var(--u) * 44);
+  background: linear-gradient(180deg, #2ad3ee 0%, #1fb4d8 60%, #1a9cc9 100%);
+}
+
+/* --------------------------------------------------------------------------
+   CARD
+   -------------------------------------------------------------------------- */
+.tp-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 420px);
+  margin-top: calc(var(--u) * -64);
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(var(--u) * 44) calc(var(--u) * 40) calc(var(--u) * 46);
+  background: #ffffff;
+  border-radius: calc(var(--u) * 28);
+  box-shadow: 0 calc(var(--u) * 26) calc(var(--u) * 60) rgba(14, 72, 118, 0.18), 0 calc(var(--u) * 2) calc(var(--u) * 8) rgba(14, 72, 118, 0.07);
+  animation: tpRise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes tpRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tp-logo {
+  display: block;
+  width: calc(var(--u) * 256);
+  height: calc(var(--u) * 73);
+  margin: calc(var(--u) * 36) 0 0 calc(var(--u) * -5);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.tp-sub {
+  margin-top: calc(var(--u) * -3);
+  font-size: calc(var(--u) * 17);
+  line-height: calc(var(--u) * 26);
+  font-weight: 400;
+  color: #64748f;
+  letter-spacing: -0.005em;
+}
+
+/* status banner (errors / success / info) */
+.tp-alert {
+  margin-top: calc(var(--u) * 16);
+  padding: calc(var(--u) * 11) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 12);
+  border: 1px solid transparent;
+  font-size: calc(var(--u) * 14);
+  line-height: calc(var(--u) * 19);
+  font-weight: 500;
+}
+.tp-alert.tp-error   { background: #fef2f2; border-color: #fecaca; color: #b42323; }
+.tp-alert.tp-success { background: #ecfdf5; border-color: #a7f3d0; color: #067a55; }
+.tp-alert.tp-info    { background: #eff6ff; border-color: #bfdbfe; color: #1d4fbf; }
+
+/* --------------------------------------------------------------------------
+   FORM
+   -------------------------------------------------------------------------- */
+.tp-form { margin-top: calc(var(--u) * 45); }
+.tp-alert + .tp-form { margin-top: calc(var(--u) * 18); }
+
+.tp-group + .tp-group { margin-top: calc(var(--u) * 17); }
+
+.tp-field {
+  display: flex;
+  align-items: center;
+  height: calc(var(--u) * 60);
+  padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 13);
+  border: calc(var(--u) * 1.5) solid #e2e8f0;
+  border-radius: calc(var(--u) * 16);
+  background: #fbfdff;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.tp-field:focus-within {
+  border-color: #2f8bf5;
+  background: #ffffff;
+  box-shadow: 0 0 0 calc(var(--u) * 4) rgba(47, 139, 245, 0.14);
+}
+.tp-field.tp-invalid { border-color: #ef9a9a; }
+
+.tp-ico {
+  flex: none;
+  width: calc(var(--u) * 31);
+  height: calc(var(--u) * 31);
+  color: #0b1f4a;
+  stroke-width: 1.8;
+}
+
+.tp-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  margin-left: calc(var(--u) * 17);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: calc(var(--u) * 18);
+  font-weight: 400;
+  color: #0b1f4a;
+}
+.tp-input::placeholder { color: #939dac; opacity: 1; }
+
+.tp-prefix {
+  flex: none;
+  margin-left: calc(var(--u) * 14);
+  padding: calc(var(--u) * 4) calc(var(--u) * 9);
+  border-radius: calc(var(--u) * 8);
+  background: #eaf2ff;
+  color: #0b1f4a;
+  font-size: calc(var(--u) * 15);
+  font-weight: 700;
+}
+.tp-prefix + .tp-input { margin-left: calc(var(--u) * 10); }
+
+.tp-eye {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 38);
+  height: calc(var(--u) * 38);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #7e90a7;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.tp-eye:hover { color: #38507a; }
+.tp-eye .tp-ico { width: calc(var(--u) * 28); height: calc(var(--u) * 28); color: inherit; }
+.tp-eye:focus-visible,
+.tp-forgot:focus-visible,
+.tp-btn:focus-visible,
+.tp-link:focus-visible {
+  outline: calc(var(--u) * 2.5) solid rgba(47, 139, 245, 0.55);
+  outline-offset: calc(var(--u) * 3);
+}
+
+.tp-err {
+  margin-top: calc(var(--u) * 6);
+  padding-left: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 13);
+  line-height: calc(var(--u) * 17);
+  font-weight: 500;
+  color: #d22f2f;
+}
+
+/* remember me / forgot password */
+.tp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--u) * 26);
+  margin-top: calc(var(--u) * 22);
+}
+
+.tp-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  cursor: pointer;
+  font-size: calc(var(--u) * 16);
+  font-weight: 500;
+  color: #66748c;
+  user-select: none;
+}
+.tp-remember input { position: absolute; opacity: 0; width: 0; height: 0; }
+.tp-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  border: calc(var(--u) * 1.6) solid #bcc5d2;
+  border-radius: calc(var(--u) * 7);
+  background: #ffffff;
+  color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tp-tick svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); stroke-width: 3; }
+.tp-remember input:checked + .tp-tick {
+  background: #1a86f7;
+  border-color: #1a86f7;
+  color: #ffffff;
+}
+.tp-remember input:focus-visible + .tp-tick {
+  outline: calc(var(--u) * 2.5) solid rgba(47, 139, 245, 0.55);
+  outline-offset: calc(var(--u) * 2);
+}
+
+.tp-forgot {
+  padding: 0;
+  margin-right: calc(var(--u) * 2);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: calc(var(--u) * 14.5);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0b7d49;
+}
+.tp-forgot:hover { text-decoration: underline; }
+
+/* buttons */
+.tp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - calc(var(--u) * 3));
+  border-radius: calc(var(--u) * 16);
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.tp-btn:disabled { cursor: progress; opacity: 0.78; }
+
+.tp-btn-primary {
+  gap: calc(var(--u) * 12);
+  height: calc(var(--u) * 65);
+  margin-top: calc(var(--u) * 25);
+  border: 0;
+  color: #ffffff;
+  font-size: calc(var(--u) * 20);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  background: linear-gradient(100deg, #0272ee 0%, #1a88f8 55%, #2b92fa 100%);
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) rgba(24, 120, 240, 0.14), inset 0 calc(var(--u) * 1) 0 rgba(255, 255, 255, 0.26);
+}
+.tp-btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.tp-btn-primary:active:not(:disabled) { transform: translateY(0); }
+.tp-btn-primary .tp-ico { width: calc(var(--u) * 26); height: calc(var(--u) * 26); color: #ffffff; stroke-width: 2; }
+
+.tp-btn-secondary {
+  gap: calc(var(--u) * 16);
+  height: calc(var(--u) * 62);
+  margin-top: calc(var(--u) * 19);
+  border: calc(var(--u) * 2) solid #d9dfea;
+  background: #ffffff;
+  color: #0d1b5e;
+  font-size: calc(var(--u) * 16.5);
+  font-weight: 700;
+}
+.tp-btn-secondary:hover:not(:disabled) { background: #f6f9ff; border-color: #c3cde0; }
+.tp-btn-secondary .tp-ico { width: calc(var(--u) * 27); height: calc(var(--u) * 27); color: #0e224c; }
+
+.tp-spin {
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 22);
+  border: calc(var(--u) * 3) solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: tpSpin 0.7s linear infinite;
+}
+@keyframes tpSpin { to { transform: rotate(360deg); } }
+
+/* OR divider */
+.tp-or {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 17);
+  height: calc(var(--u) * 21);
+  margin-top: calc(var(--u) * 22);
+  color: #8090a7;
+  font-size: calc(var(--u) * 15);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.tp-or::before,
+.tp-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #eceff4;
+}
+
+/* "Already have an account?" */
+.tp-switch {
+  margin-top: calc(var(--u) * 18);
+  text-align: center;
+  font-size: calc(var(--u) * 16);
+  line-height: calc(var(--u) * 22);
+  color: #64748f;
+}
+.tp-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: 700;
+  color: #0b7d49;
+}
+.tp-link:hover { text-decoration: underline; }
+
+/* Explore • Plan • Travel */
+.tp-links {
+  margin-top: auto;
+  padding-top: calc(var(--u) * 40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 15);
+  font-size: calc(var(--u) * 15.5);
+  line-height: calc(var(--u) * 24);
+  color: #7b87a8;
+}
+.tp-dot {
+  width: calc(var(--u) * 7);
+  height: calc(var(--u) * 7);
+  border-radius: 50%;
+  background: #0e7d4e;
+}
+
+/* sign-up variant: four fields need slightly tighter rhythm */
+.tp-signup .tp-form { margin-top: calc(var(--u) * 28); }
+.tp-signup .tp-alert + .tp-form { margin-top: calc(var(--u) * 16); }
+.tp-signup .tp-group + .tp-group { margin-top: calc(var(--u) * 13); }
+.tp-signup .tp-field { height: calc(var(--u) * 54); }
+.tp-signup .tp-btn-primary { height: calc(var(--u) * 58); margin-top: calc(var(--u) * 22); }
+
+/* --------------------------------------------------------------------------
+   DESKTOP: exact reference artboard (needs a wide window)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1000px) and (min-aspect-ratio: 3/2) {
+  .tp-auth {
+    /* --ub: scale of the background artboard; --u: scale of the (smaller) card contents */
+    --ub: min(max(calc(100vw / 1600), calc(100vh / 900)), calc(100vh / 640));
+    --u: calc(var(--ub) * 0.74);
+    --sw: calc(var(--ub) * 1600);
+    --sh: calc(var(--ub) * 900);
+    --sx: calc(min(0px, (100vw - var(--sw)) * 0.75) + max(0px, (100vw - var(--sw)) * 0.5));
+    --sy: calc((100vh - var(--sh)) / 2);
+
+    position: fixed;
+    inset: 0;
+    display: block;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #c6effb 0%, #cdeffa 55%, #31cde8 100%);
+  }
+
+  .tp-top {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: none;
+    overflow: hidden;
+  }
+
+  .tp-hero {
+    position: absolute;
+    left: var(--sx);
+    top: var(--sy);
+    width: var(--sw);
+    height: var(--sh);
+    aspect-ratio: auto;
+    background-image: url('../assets/auth/auth-bg.jpg');
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .tp-bottom {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  /* compact card, centred where the old large card sat */
+  .tp-card {
+    position: absolute;
+    pointer-events: auto;
+    left: calc(var(--sx) + var(--ub) * 991 + (var(--ub) - var(--u)) * 278);
+    top: calc(var(--sy) + var(--ub) * 455 - var(--u) * 320);
+    width: calc(var(--u) * 557);
+    min-height: calc(var(--u) * 640);
+    margin: 0;
+    padding: 0 calc(var(--u) * 48) calc(var(--u) * 40) calc(var(--u) * 54);
+    box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 44) rgba(14, 72, 118, 0.14), 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(14, 72, 118, 0.06);
+  }
+
+  .tp-logo { margin-top: calc(var(--u) * 40); }
+  .tp-login .tp-sub { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-card { animation: none; }
+  .tp-spin { animation-duration: 1.6s; }
+  .tp-btn { transition: none; }
+}

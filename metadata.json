@@ -1,0 +1,6 @@
+{
+  "name": "Trippism - Andhra Pradesh Travel Guide",
+  "description": "Smart travel guide to discover tourist destinations, iconic landmarks, cuisine, and travel experiences across every district in Andhra Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
